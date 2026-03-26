@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devenir Agent – Digital Trade Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0d2150;
+      --blue:  #1145a8;
+      --sky:   #2079d8;
+      --light: #3ba3f5;
+      --gold:  #f5c518;
+      --gold2: #e6a800;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.65);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(160deg, #0d2150 0%, #1145a8 50%, #2079d8 100%);
+      min-height: 100vh;
+      color: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(13,33,80,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .logo-box {
+      background: #fff; border-radius: 14px;
+      width: 64px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-btn {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--white); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 16px; border-radius: 10px;
+      transition: background .2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── HERO ── */
+    .page-hero {
+      padding: 50px 24px 30px;
+      text-align: center;
+    }
+    .page-tag {
+      display: inline-block;
+      background: rgba(245,197,24,0.15);
+      border: 1px solid rgba(245,197,24,0.4);
+      color: var(--gold);
+      font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.15; margin-bottom: 14px;
+    }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p {
+      color: var(--muted); font-size: .97rem;
+      line-height: 1.7; max-width: 400px; margin: 0 auto;
+    }
+
+    /* ── FORM CARD ── */
+    .form-wrapper {
+      padding: 10px 20px 60px;
+      max-width: 500px; margin: 0 auto;
+    }
+    .form-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .field { margin-bottom: 22px; }
+    .field label {
+      display: block;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .field label .req { color: var(--gold); margin-left: 2px; }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 15px 18px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+    .field input::placeholder { color: rgba(255,255,255,0.35); }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.15);
+    }
+    .field select option { background: #1145a8; color: #fff; }
+
+    /* select arrow */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute; right: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+
+    .field input.error { border-color: #ff6b6b; }
+    .err-msg { color: #ff9999; font-size: .8rem; margin-top: 5px; display: none; }
+    .err-msg.show { display: block; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #111; font-weight: 700; font-size: 1rem;
+      padding: 17px; border-radius: 14px;
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s, transform .15s;
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .form-note {
+      text-align: center;
+      color: var(--muted); font-size: .82rem;
+      margin-top: 18px; line-height: 1.6;
+    }
+
+    /* ── WhatsApp FAB ── */
+    .wa-fab {
+      position: fixed; bottom: 24px; right: 20px; z-index: 200;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      transition: transform .2s;
+    }
+    .wa-fab:hover { transform: scale(1.1); }
+    .wa-fab svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #111;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-box">
+    <img src="logo.jpeg" alt="Digital Trade Services" width="48" height="48" style="object-fit:contain;" />
+  </div>
+  <a href="index.html" class="back-btn">← Retour</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Rejoignez le réseau</div>
+  <h1>Devenez <span>Agent</span></h1>
+  <p>Remplissez le formulaire ci-dessous. Notre équipe vous contactera dans les 24h.</p>
+</div>
+
+<div class="form-wrapper">
+  <div class="form-card">
+    <!--
+      FORMSPREE : Remplacez YOUR_FORM_ID par votre ID Formspree.
+      Étapes :
+        1. Allez sur https://formspree.io
+        2. Créez un compte gratuit
+        3. New Form → entrez abiodounayenon@gmail.com
+        4. Copiez l'ID (ex: xpwzabcd) et remplacez YOUR_FORM_ID ci-dessous
+    -->
+    <form id="agentForm" action="https://formspree.io/f/xlgoekne" method="POST" novalidate>
+
+      <!-- Champ caché pour redirection -->
+      <input type="hidden" name="_next" value="merci.html" />
+      <input type="hidden" name="_subject" value="Nouvelle demande agent – Digital Trade Services" />
+
+      <div class="field">
+        <label>Nom <span class="req">*</span></label>
+        <input type="text" name="nom" placeholder="Votre nom de famille" required />
+        <p class="err-msg">Veuillez entrer votre nom.</p>
+      </div>
+
+      <div class="field">
+        <label>Prénoms <span class="req">*</span></label>
+        <input type="text" name="prenoms" placeholder="Vos prénoms" required />
+        <p class="err-msg">Veuillez entrer vos prénoms.</p>
+      </div>
+
+      <div class="field">
+        <label>Pays <span class="req">*</span></label>
+        <div class="select-wrap">
+          <select name="pays" required>
+            <option value="" disabled selected>Choisir votre pays</option>
+            <option>Bénin</option>
+            <option>Burkina Faso</option>
+            <option>Cameroun</option>
+            <option>Côte d'Ivoire</option>
+            <option>France</option>
+            <option>Gabon</option>
+            <option>Ghana</option>
+            <option>Guinée</option>
+            <option>Mali</option>
+            <option>Maroc</option>
+            <option>Niger</option>
+            <option>Nigeria</option>
+            <option>République Démocratique du Congo</option>
+            <option>Sénégal</option>
+            <option>Togo</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <p class="err-msg">Veuillez choisir votre pays.</p>
+      </div>
+
+      <div class="field">
+        <label>Ville <span class="req">*</span></label>
+        <input type="text" name="ville" placeholder="Votre ville" required />
+        <p class="err-msg">Veuillez entrer votre ville.</p>
+      </div>
+
+      <div class="field">
+        <label>Rue / Quartier <span class="req">*</span></label>
+        <input type="text" name="quartier" placeholder="Votre rue ou quartier" required />
+        <p class="err-msg">Veuillez entrer votre rue ou quartier.</p>
+      </div>
+
+      <div class="field">
+        <label>WhatsApp <span class="req">*</span></label>
+        <input type="tel" name="whatsapp" placeholder="Ex: +229 97 00 00 00" required />
+        <p class="err-msg">Veuillez entrer votre numéro WhatsApp.</p>
+      </div>
+
+      <div class="field">
+        <label>Budget de départ (FCFA) <span class="req">*</span></label>
+        <input type="number" name="budget" placeholder="Ex: 5000" min="0" required />
+        <p class="err-msg">Veuillez entrer votre budget de départ.</p>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="btnText">Envoyer ma demande →</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+
+      <p class="form-note">
+        Tous les champs sont obligatoires.<br/>
+        Vos données sont confidentielles et utilisées uniquement pour vous contacter.
+      </p>
+    </form>
+  </div>
+</div>
+
+<a href="https://wa.me/22994265666" target="_blank" class="wa-fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<script>
+  const form = document.getElementById('agentForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('spinner');
+
+  form.addEventListener('submit', function(e) {
+    let valid = true;
+
+    // Validate all required inputs
+    form.querySelectorAll('[required]').forEach(input => {
+      const errMsg = input.closest('.field').querySelector('.err-msg');
+      if (!input.value.trim() || (input.tagName === 'SELECT' && !input.value)) {
+        input.classList.add('error');
+        if (errMsg) errMsg.classList.add('show');
+        valid = false;
+      } else {
+        input.classList.remove('error');
+        if (errMsg) errMsg.classList.remove('show');
+      }
+    });
+
+    if (!valid) {
+      e.preventDefault();
+      return;
+    }
+
+    // Show loading state
+    btnText.textContent = 'Envoi en cours…';
+    spinner.style.display = 'block';
+    submitBtn.disabled = true;
+  });
+
+  // Live validation
+  form.querySelectorAll('[required]').forEach(input => {
+    input.addEventListener('input', () => {
+      const errMsg = input.closest('.field').querySelector('.err-msg');
+      if (input.value.trim()) {
+        input.classList.remove('error');
+        if (errMsg) errMsg.classList.remove('show');
+      }
+    });
+  });
+</script>
+</body>
+</html>

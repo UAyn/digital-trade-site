@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merci pour votre demande – Digital Trade Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0d2150;
+      --blue:  #1145a8;
+      --sky:   #2079d8;
+      --light: #3ba3f5;
+      --gold:  #f5c518;
+      --gold2: #e6a800;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.65);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(160deg, #0d2150 0%, #1145a8 50%, #2079d8 100%);
+      min-height: 100vh; color: var(--white);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 30px 24px; text-align: center;
+    }
+
+    .checkmark {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: rgba(245,197,24,0.15);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      animation: pop .5s cubic-bezier(.175,.885,.32,1.275) both;
+    }
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .checkmark svg { width: 44px; height: 44px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      margin-bottom: 16px; line-height: 1.15;
+      animation: fadeUp .5s .2s both;
+    }
+    h1 span { color: var(--gold); }
+
+    p {
+      color: var(--muted); font-size: .97rem;
+      line-height: 1.7; max-width: 360px; margin: 0 auto 32px;
+      animation: fadeUp .5s .3s both;
+    }
+
+    .btns {
+      display: flex; flex-direction: column; gap: 14px;
+      width: 100%; max-width: 340px;
+      animation: fadeUp .5s .4s both;
+    }
+    .btn-gold {
+      background: var(--gold); color: #111;
+      font-weight: 700; font-size: 1rem;
+      padding: 17px 28px; border-radius: 14px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-wa {
+      background: #25d366; color: #fff;
+      font-weight: 600; font-size: 1rem;
+      padding: 17px 28px; border-radius: 14px;
+      text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: opacity .2s;
+    }
+    .btn-wa:hover { opacity: .9; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkmark">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+
+  <h1>Merci pour votre <span>demande !</span></h1>
+
+  <p>
+    Votre dossier a bien été reçu. Notre équipe va l'examiner et vous recontactera dans les <strong style="color:#fff">24 heures</strong> via WhatsApp.
+  </p>
+
+  <div class="btns">
+    <a href="index.html" class="btn-gold">← Retour à l'accueil</a>
+    <a href="https://wa.me/22994265666" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Nous écrire sur WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>
